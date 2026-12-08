@@ -22,6 +22,10 @@ jobs:
         uses: golangci/golangci-lint-action@v9
         with:
           version: latest
+          # The runners of a host share /tmp, and golangci-lint takes a lock file there.
+          # Without this flag a second lint job on the same host fails at once with
+          # "parallel golangci-lint is running".
+          args: --allow-parallel-runners
 
   build:
     runs-on: self-hosted
