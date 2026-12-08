@@ -78,8 +78,8 @@ Integration tests run automatically on push to `main` via GitHub Actions using t
 1. Ensure all tests pass on `main`
 2. Create and push a version tag:
    ```bash
-   git tag v1.0.0
-   git push origin v1.0.0
+   git tag v1.0.2
+   git push origin v1.0.2
    ```
 3. The release workflow will automatically:
    - Build multi-arch Docker images (linux/amd64, linux/arm64)
@@ -88,9 +88,11 @@ Integration tests run automatically on push to `main` via GitHub Actions using t
 
 ### Versioning
 
-- Docker image tags: `v1.0.0`, `latest`
-- Helm chart version: updated in `deploy/cert-manager-webhook-opusdns/Chart.yaml`
-- User-Agent version: updated in `main.go` (`Version` constant)
+Everything takes its version from the tag; `v1.0.2` gives `1.0.2`:
+
+- Docker image tags: `1.0.2`, `latest`
+- Helm chart `version` and `appVersion`: set by `helm package --version --app-version`. `Chart.yaml` only holds the last version for local installs.
+- User-Agent version: set with `-ldflags "-X main.Version=…"` (build arg `VERSION`). Builds without it report `dev`.
 
 ## Project Structure
 
