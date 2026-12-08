@@ -18,7 +18,9 @@ COPY . .
 
 ARG TARGETOS
 ARG TARGETARCH
-RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -o webhook -ldflags '-w -extldflags "-static"' .
+# Set by the release workflow from the tag; shows up in the User-Agent.
+ARG VERSION=dev
+RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -o webhook -ldflags "-w -extldflags -static -X main.Version=${VERSION}" .
 
 # Runtime stage
 FROM alpine:3.22

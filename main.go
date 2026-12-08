@@ -20,10 +20,11 @@ import (
 	"github.com/opusdns/opusdns-go-client/opusdns"
 )
 
-const (
-	// Version is the webhook version, used in User-Agent headers.
-	Version = "1.0.0"
+// Version is the webhook version, used in User-Agent headers. The release
+// build sets it from the tag with -ldflags "-X main.Version=…".
+var Version = "dev"
 
+const (
 	// defaultTTL is the default TTL for DNS records.
 	defaultTTL = 60
 
