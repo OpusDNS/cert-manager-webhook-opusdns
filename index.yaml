@@ -4,6 +4,31 @@ entries:
   - annotations:
       artifacthub.io/license: MIT
     apiVersion: v2
+    appVersion: 1.0.2
+    created: "2026-12-08T17:37:19.759931441Z"
+    description: Allow cert-manager to solve DNS challenges using OpusDNS API
+    digest: c51602881a3921c01b6c469d678b5d8a3b6e4f0167898a98637cb735cc781179
+    home: https://github.com/OpusDNS/cert-manager-webhook-opusdns
+    icon: https://cdn.opusdns.com/logos/OpusDNS-Logo-mark-blue.png
+    keywords:
+    - cert-manager
+    - opusdns
+    - letsencrypt
+    - tls
+    - dns
+    kubeVersion: '>= 1.22.0-0'
+    maintainers:
+    - name: OpusDNS
+      url: https://opusdns.com
+    name: cert-manager-webhook-opusdns
+    sources:
+    - https://github.com/OpusDNS/cert-manager-webhook-opusdns
+    urls:
+    - https://github.com/OpusDNS/cert-manager-webhook-opusdns/releases/download/v1.0.2/cert-manager-webhook-opusdns-1.0.2.tgz
+    version: 1.0.2
+  - annotations:
+      artifacthub.io/license: MIT
+    apiVersion: v2
     appVersion: 1.0.0
     created: "2026-12-08T17:24:37.774352727Z"
     description: Allow cert-manager to solve DNS challenges using OpusDNS API
@@ -26,4 +51,4 @@ entries:
     urls:
     - https://github.com/OpusDNS/cert-manager-webhook-opusdns/releases/download/v1.0.1/cert-manager-webhook-opusdns-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-08T17:24:37.766966571Z"
+generated: "2026-12-08T17:37:19.758188312Z"
