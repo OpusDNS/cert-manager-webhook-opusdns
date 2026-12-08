@@ -14,6 +14,11 @@ jobs:
       packages: write
 
     steps:
+      # `make test` installs envtest binaries read-only under bin/. Self-hosted
+      # runners keep the workspace between jobs, so checkout's `git clean` in the
+      # next job on this runner fails with "Permission denied". Make them writable.
+      - name: Make leftovers of earlier jobs removable
+        run: chmod -R u+w "$GITHUB_WORKSPACE" 2>/dev/null || true
       - uses: actions/checkout@v7
 
       - name: Set up QEMU
@@ -53,6 +58,11 @@ jobs:
       pages: write
 
     steps:
+      # `make test` installs envtest binaries read-only under bin/. Self-hosted
+      # runners keep the workspace between jobs, so checkout's `git clean` in the
+      # next job on this runner fails with "Permission denied". Make them writable.
+      - name: Make leftovers of earlier jobs removable
+        run: chmod -R u+w "$GITHUB_WORKSPACE" 2>/dev/null || true
       - uses: actions/checkout@v7
 
       - name: Set up Helm
