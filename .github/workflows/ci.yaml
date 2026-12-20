@@ -24,7 +24,7 @@ jobs:
           cache: false # runners share one GOMODCACHE per host; a cache restore leaves files other runner users cannot write
 
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10.0.0
         with:
           version: latest
           # The runners of a host share /tmp, and golangci-lint takes a lock file there.
