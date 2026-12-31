@@ -1,7 +1,7 @@
 # Build stage. It runs on the platform of the build host and cross-compiles with
 # GOOS/GOARCH below. Without --platform, the arm64 image compiled under QEMU
 # emulation, which took about 40 minutes on the amd64 runners.
-FROM --platform=$BUILDPLATFORM golang:1.26-alpine AS build_deps
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS build_deps
 
 RUN apk add --no-cache git
 
